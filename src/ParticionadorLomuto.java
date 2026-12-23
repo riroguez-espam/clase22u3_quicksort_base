@@ -24,12 +24,24 @@ public class ParticionadorLomuto {
         }
     }
 
-    // TODO 1: Implementar el particionamiento Lomuto usando arr[der] como pivote.
-    // - Mantener i = izq - 1.
-    // - Recorrer j desde izq hasta der - 1 incrementando comparaciones en cada evaluacion.
-    // - Si arr[j] <= pivote, incrementar i y llamar intercambiar(arr, i, j).
-    // - Al terminar, llamar intercambiar(arr, i + 1, der) y retornar i + 1.
     public int particionar(int[] arr, int izq, int der) {
-        return izq;
+        // Pivote al final del subarreglo
+        int pivote = arr[der];
+        // Frontera de elementos menores o iguales al pivote
+        int i = izq - 1;
+
+        for (int j = izq; j < der; j++) {
+            // Contar cada comparacion contra el pivote
+            comparaciones++;
+            if (arr[j] <= pivote) {
+                // Mover elemento menor o igual a la zona izquierda
+                i++;
+                intercambiar(arr, i, j);
+            }
+        }
+
+        // Ubicar el pivote en su posicion definitiva
+        intercambiar(arr, i + 1, der);
+        return i + 1;
     }
 }
