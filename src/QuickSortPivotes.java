@@ -7,19 +7,43 @@ public class QuickSortPivotes {
         this.particionador = particionador;
     }
 
-    // TODO 2: Implementar QuickSort con pivote final y con pivote central.
-    // - En ambos metodos: copiar el arreglo original, reiniciar el particionador,
-    //   ordenar recursivamente usando particionador.particionar(copia, izq, der)
-    //   y retornar new MetricasQuickSort(copia, comparaciones, intercambios).
-    // - Para pivote central: antes de particionar, calcular medio = izq + (der - izq) / 2
-    //   e intercambiar copia[medio] con copia[der].
     public MetricasQuickSort ordenarPivoteFinal(int[] original) {
-        int[] copia = Arrays.copyOf(original, original.length);
-        return new MetricasQuickSort(copia, 0, 0);
+        return ordenar(original, false);
     }
 
     public MetricasQuickSort ordenarPivoteCentral(int[] original) {
+        return ordenar(original, true);
+    }
+
+    private MetricasQuickSort ordenar(int[] original, boolean usarPivoteCentral) {
+        // Copiar el arreglo para no modificar el original
         int[] copia = Arrays.copyOf(original, original.length);
-        return new MetricasQuickSort(copia, 0, 0);
+        // Reiniciar contadores antes de cada ejecucion
+        particionador.reiniciar();
+        if (copia.length > 1) {
+            quicksort(copia, 0, copia.length - 1, usarPivoteCentral);
+        }
+        return new MetricasQuickSort(
+                copia,
+                particionador.getComparaciones(),
+                particionador.getIntercambios()
+        );
+    }
+
+    private void quicksort(int[] arr, int izq, int der, boolean usarPivoteCentral) {
+        // Caso base: subarreglo de 0 o 1 elemento
+        if (izq >= der) {
+            return;
+        }
+        if (usarPivoteCentral) {
+            // Mover el elemento central al final para usarlo como pivote
+            int medio = izq + (der - izq) / 2;
+            particionador.intercambiar(arr, medio, der);
+        }
+        // Particionar y obtener el indice definitivo del pivote
+        int idxPivote = particionador.particionar(arr, izq, der);
+        // Ordenar recursivamente los subarreglos izquierdo y derecho
+        quicksort(arr, izq, idxPivote - 1, usarPivoteCentral);
+        quicksort(arr, idxPivote + 1, der, usarPivoteCentral);
     }
 }
