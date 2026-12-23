@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F4F6F8;
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      padding: 84px 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .e2-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .e2-file {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1D4ED8;
+    }
+    .e2-title {
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .e2-grid {
+      display: flex;
+      gap: 40px;
+      align-items: stretch;
+    }
+    .e2-code-card {
+      flex: 1.25;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      line-height: 1.55;
+      color: #0F172A;
+    }
+    .e2-line {
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .e2-line-highlight {
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-weight: 700;
+    }
+    .e2-side-card {
+      flex: 0.9;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    .e2-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+    .e2-desc {
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #0F172A;
+    }
+    .e2-note {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      color: #475569;
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 18px 22px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="escena2_quicksort" data-width="1920" data-height="1080">
+    <div id="e2-header" class="clip e2-header" data-start="0" data-duration="11">
+      <div class="e2-file">src/QuickSortPivotes.java → ordenar() + quicksort()</div>
+      <h2 class="e2-title">Pivote final vs. Pivote central</h2>
+    </div>
+
+    <div id="e2-grid" class="clip e2-grid" data-start="0.3" data-duration="10.7">
+      <div id="e2-code" class="e2-code-card">
+        <div class="e2-line">if (izq >= der) return;</div>
+        <div id="e2-l2" class="e2-line">if (usarPivoteCentral) {</div>
+        <div id="e2-l3" class="e2-line">&nbsp;&nbsp;int medio = izq + (der - izq) / 2;</div>
+        <div id="e2-l4" class="e2-line">&nbsp;&nbsp;particionador.intercambiar(arr, medio, der);</div>
+        <div id="e2-l5" class="e2-line">}</div>
+        <div id="e2-l6" class="e2-line">int idxPivote = particionador.particionar(arr, izq, der);</div>
+        <div class="e2-line">quicksort(arr, izq, idxPivote - 1, usarPivoteCentral);</div>
+        <div class="e2-line">quicksort(arr, idxPivote + 1, der, usarPivoteCentral);</div>
+      </div>
+
+      <div id="e2-side" class="e2-side-card">
+        <div id="e2-mode" class="e2-badge">1. ordenarPivoteFinal(original)</div>
+        <div id="e2-explain" class="e2-desc">
+          Copia el arreglo sin mutarlo, reinicia contadores y particiona directo con arr[der].
+        </div>
+        <div id="e2-return" class="e2-note">
+          Retorna: new MetricasQuickSort(copia, comp, intercambios)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#e2-grid", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+
+    // Destacar pivote final primero
+    tl.to("#e2-l6", { backgroundColor: "#EFF6FF", color: "#1D4ED8", fontWeight: 700, duration: 0.3 }, 1.2);
+    tl.to("#e2-return", { borderColor: "#1D4ED8", duration: 0.35 }, 3.2);
+
+    // Cambiar foco a pivote central en t=5.0s
+    tl.to("#e2-l6", { backgroundColor: "transparent", color: "#0F172A", fontWeight: 400, duration: 0.25 }, 4.8);
+    tl.to(["#e2-l2", "#e2-l3", "#e2-l4", "#e2-l5"], { backgroundColor: "#EFF6FF", color: "#1D4ED8", fontWeight: 700, duration: 0.35 }, 5.0);
+    tl.set("#e2-mode", { textContent: "2. ordenarPivoteCentral(original)" }, 5.0);
+    tl.set("#e2-explain", {
+      textContent: "Mueve arr[medio] al final antes de particionar para evitar particiones desbalanceadas."
+    }, 5.0);
+    tl.to("#e2-return", { backgroundColor: "#EFF6FF", color: "#1D4ED8", duration: 0.4 }, 8.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["escena2_quicksort"] = tl;
+  </script>
+</template>

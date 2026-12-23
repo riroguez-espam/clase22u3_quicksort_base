@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F4F6F8;
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      padding: 84px 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .e4-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .e4-file {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #0F766E;
+    }
+    .e4-title {
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .e4-console {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 16px;
+      padding: 40px 48px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      line-height: 1.75;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    }
+    .e4-out-line {
+      opacity: 0;
+    }
+    .e4-highlight {
+      color: #38BDF8;
+      font-weight: 700;
+    }
+    .e4-takeaway {
+      font-size: 36px;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+  </style>
+
+  <div id="root" data-composition-id="escena4_salida" data-width="1920" data-height="1080">
+    <div id="e4-header" class="clip e4-header" data-start="0" data-duration="8">
+      <div class="e4-file">src/Main.java + src/MetricasQuickSort.java → resumen()</div>
+      <h2 class="e4-title">Salida verificada en consola</h2>
+    </div>
+
+    <div id="e4-console" class="clip e4-console" data-start="0.2" data-duration="7.8">
+      <div id="e4-l1" class="e4-out-line">Particion [18,7,25,4,15,10]: pivoteIdx=2 -&gt; [7, 4, 10, 18, 15, 25]</div>
+      <div id="e4-l2" class="e4-out-line">Aleatorio pivote final  : [3, 9, 10, 27, 38, 43, 82] | comp=11, intercambios=5</div>
+      <div id="e4-l3" class="e4-out-line">Aleatorio pivote central: [3, 9, 10, 27, 38, 43, 82] | comp=17, intercambios=9</div>
+      <div id="e4-l4" class="e4-out-line">Ordenado pivote final   : [1, 2, 3, 4, 5, 6, 7, 8] | comp=28, intercambios=0</div>
+      <div id="e4-l5" class="e4-out-line e4-highlight">Ordenado pivote central : [1, 2, 3, 4, 5, 6, 7, 8] | comp=13, intercambios=8</div>
+    </div>
+
+    <div id="e4-takeaway" class="clip e4-takeaway" data-start="2.4" data-duration="5.6">
+      Mismo Lomuto, distinto pivote: el central evita O(n²) en arreglos ordenados.
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#e4-l1", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 0.3);
+    tl.fromTo("#e4-l2", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 0.7);
+    tl.fromTo("#e4-l3", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 1.1);
+    tl.fromTo("#e4-l4", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 1.5);
+    tl.fromTo("#e4-l5", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 1.9);
+    tl.fromTo("#e4-takeaway", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.4);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["escena4_salida"] = tl;
+  </script>
+</template>

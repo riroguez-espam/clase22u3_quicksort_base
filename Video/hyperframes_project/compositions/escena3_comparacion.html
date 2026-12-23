@@ -1,0 +1,125 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #F4F6F8;
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      padding: 84px 128px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .e3-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .e3-file {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1D4ED8;
+    }
+    .e3-title {
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .e3-card {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 44px 52px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .e3-row {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .e3-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    .e3-bar-bg {
+      width: 100%;
+      height: 54px;
+      background: #E2E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .e3-bar-fill-final {
+      height: 100%;
+      width: 0%;
+      background: #64748B;
+      border-radius: 10px;
+    }
+    .e3-bar-fill-central {
+      height: 100%;
+      width: 0%;
+      background: #1D4ED8;
+      border-radius: 10px;
+    }
+    .e3-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      color: #475569;
+      border-top: 2px solid #E2E8F0;
+      padding-top: 24px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="escena3_comparacion" data-width="1920" data-height="1080">
+    <div id="e3-header" class="clip e3-header" data-start="0" data-duration="11">
+      <div class="e3-file">Entrada ordenada: {1, 2, 3, 4, 5, 6, 7, 8}</div>
+      <h2 class="e3-title">Impacto real en comparaciones</h2>
+    </div>
+
+    <div id="e3-card" class="clip e3-card" data-start="0.3" data-duration="10.7">
+      <div class="e3-row">
+        <div class="e3-label">
+          <span>Pivote Final (peor caso O(n²))</span>
+          <span>comp = 28 | intercambios = 0</span>
+        </div>
+        <div class="e3-bar-bg">
+          <div id="e3-bar-final" class="e3-bar-fill-final"></div>
+        </div>
+      </div>
+
+      <div class="e3-row">
+        <div class="e3-label" style="color: #1D4ED8;">
+          <span>Pivote Central (árbol equilibrado)</span>
+          <span>comp = 13 | intercambios = 8</span>
+        </div>
+        <div class="e3-bar-bg">
+          <div id="e3-bar-central" class="e3-bar-fill-central"></div>
+        </div>
+      </div>
+
+      <div id="e3-aleatorio" class="e3-sub">
+        Aleatorio {38, 27, 43, 3, 9, 82, 10}: Final comp=11 (5 sw) vs Central comp=17 (9 sw)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#e3-card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.3);
+    tl.fromTo("#e3-bar-final", { width: "0%" }, { width: "100%", duration: 1.0, ease: "power2.out" }, 1.2);
+    tl.fromTo("#e3-bar-central", { width: "0%" }, { width: "46.4%", duration: 0.9, ease: "power2.out" }, 2.8);
+    tl.fromTo("#e3-aleatorio", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 5.5);
+    tl.to("#e3-aleatorio", { color: "#0F172A", duration: 0.4 }, 8.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["escena3_comparacion"] = tl;
+  </script>
+</template>

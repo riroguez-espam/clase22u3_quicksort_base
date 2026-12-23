@@ -1,0 +1,139 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"ground","type":"color","label":"Fondo","default":"#F4F6F8"},
+    {"id":"ink","type":"color","label":"Texto Principal","default":"#0F172A"},
+    {"id":"accent","type":"color","label":"Acento Pivote","default":"#1D4ED8"},
+    {"id":"success","type":"color","label":"Estado Ordenado","default":"#0F766E"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #F4F6F8;
+        --ink: #0F172A;
+        --accent: #1D4ED8;
+        --success: #0F766E;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: 'Inter', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: var(--ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="41"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="escena1_lomuto"
+        data-composition-id="escena1_lomuto"
+        data-composition-src="compositions/escena1_lomuto.html"
+        data-start="0"
+        data-duration="11"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="escena2_quicksort"
+        data-composition-id="escena2_quicksort"
+        data-composition-src="compositions/escena2_quicksort.html"
+        data-start="11"
+        data-duration="11"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="escena3_comparacion"
+        data-composition-id="escena3_comparacion"
+        data-composition-src="compositions/escena3_comparacion.html"
+        data-start="22"
+        data-duration="11"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <div
+        id="escena4_salida"
+        data-composition-id="escena4_salida"
+        data-composition-src="compositions/escena4_salida.html"
+        data-start="33"
+        data-duration="8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+      <audio
+        id="voz1"
+        class="clip"
+        src="assets/audio/voz1.mp3"
+        data-start="0.3"
+        data-duration="9.74"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="voz2"
+        class="clip"
+        src="assets/audio/voz2.mp3"
+        data-start="11.2"
+        data-duration="10.54"
+        data-playback-rate="1.08"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="voz3"
+        class="clip"
+        src="assets/audio/voz3.mp3"
+        data-start="22.3"
+        data-duration="9.89"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+      <audio
+        id="voz4"
+        class="clip"
+        src="assets/audio/voz4.mp3"
+        data-start="33.3"
+        data-duration="6.77"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
